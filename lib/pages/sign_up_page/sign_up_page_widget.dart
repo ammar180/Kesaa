@@ -73,15 +73,6 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> with RouteAware {
                   Row(
                     mainAxisSize: MainAxisSize.max,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8.0),
-                        child: Image.asset(
-                          'assets/images/rentrocar-log.png',
-                          width: 40.0,
-                          height: 40.0,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
                       Text(
                         FFLocalizations.of(context).getText(
                           'eyzz4ks0' /* RentroCar */,

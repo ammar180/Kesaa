@@ -1,11 +1,11 @@
 import 'package:kesaa/auth/auth_util.dart';
 import 'package:kesaa/index.dart';
+import 'package:kesaa/utils/helpers.dart';
 
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'profile_model.dart';
@@ -107,7 +107,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                 shape: BoxShape.circle,
                               ),
                               child: Image.network(
-                                currentUserData!.avatar,
+                                decodeImageUrl(
+                                    '_pb_users_auth_',
+                                    currentUserData!.id,
+                                    currentUserData?.avatar ?? ''),
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -121,7 +124,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                currentUserData!.name,
+                                currentUserData?.name ?? "N/A",
                                 style: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .override(
@@ -133,7 +136,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 4.0, 0.0, 0.0),
                                 child: Text(
-                                  currentUserData!.email,
+                                  currentUserData?.email ?? "N/A",
                                   style: FlutterFlowTheme.of(context)
                                       .bodySmall
                                       .override(
@@ -428,13 +431,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                             ),
                           ),
                           FlutterFlowDropDown<String>(
-                            controller: _model.dropDownValueController ??=
-                                FormFieldController<String>(
-                              _model.dropDownValue ??=
-                                  FFLocalizations.of(context).getText(
-                                'hb69767h' /* English */,
-                              ),
-                            ),
+                            controller: _model.dropDownValueController,
                             options: [
                               FFLocalizations.of(context).getText(
                                 'hb69767h' /* English */,
